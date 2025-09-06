@@ -2,6 +2,7 @@
 # the open-source pygame library
 # throughout this file
 import pygame
+import sys
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from constants import *
@@ -33,6 +34,11 @@ def main():
 
         screen.fill("black")
         updatable.update(dt)
+
+        for obj in asteroids:
+            if obj.detect_collision(player):
+                print("Game over!")
+                sys.exit()
 
         for obj in drawable:
             obj.draw(screen)
